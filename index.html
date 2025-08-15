@@ -5,14 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#000000" />
   <title>TRS Readiness — Felt vs Computed</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <style>
     :root { --bg:#000; --fg:#fff; --accent:#ff4d00; --muted:#888; --border:#222; }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: -apple-system, system-ui, Arial, sans-serif; background:var(--bg); color:var(--fg); }
-    header { padding:16px; border-bottom:1px solid var(--border); position:sticky; top:0; background:#000; z-index:10; }
-    h1 { margin:0; font-size:20px; letter-spacing:0.5px; }
+    body { margin:0; font-family:-apple-system, system-ui, Arial, sans-serif; background:var(--bg); color:var(--fg); }
+    header.app-header { background:#000; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+    .header-inner { max-width:760px; margin:0 auto; padding:16px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .logo-wrap { width:100%; display:flex; justify-content:center; }
+    .logo-wrap img { max-width:180px; width:50%; height:auto; display:block; }
+    h1 { margin:0; font-size:18px; letter-spacing:0.5px; text-align:center; }
     .accent { color: var(--accent); }
-    main { padding:16px; display:flex; flex-direction:column; gap:16px; max-width:720px; margin:0 auto; }
+    main { padding:16px; display:flex; flex-direction:column; gap:16px; max-width:760px; margin:0 auto; }
     section { border:1px solid var(--border); border-radius:12px; padding:16px; }
     section h2 { margin:0 0 10px; font-size:16px; }
     label { display:block; font-size:14px; margin:8px 0 6px; color:#ddd; }
@@ -28,7 +32,7 @@
     .card { flex:1; min-width:140px; padding:12px; border:1px solid var(--border); border-radius:10px; text-align:center; }
     .small { font-size:12px; color:#bbb; }
     .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    @media (min-width:720px){ .grid { grid-template-columns: repeat(4,1fr);} }
+    @media (min-width:760px){ .grid { grid-template-columns: repeat(4,1fr);} }
     .chips { display:flex; gap:10px; }
     .chip { padding:10px 12px; border-radius:999px; border:1px solid var(--border); background:#111; color:#fff; cursor:pointer; user-select:none; }
     .chip.active { outline:2px solid var(--accent); }
@@ -44,8 +48,13 @@
   </style>
 </head>
 <body>
-  <header>
-    <h1><span class="accent">TRS</span> Readiness — Felt vs Computed</h1>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <img src="nlc_logo_optimized.png" alt="NLC Performance logo"/>
+      </div>
+      <h1><span class="accent">TRS</span> Readiness — Felt vs Computed</h1>
+    </div>
   </header>
   <main>
     <section>
@@ -294,9 +303,9 @@
         tone: parseFloat($('tone').value || 'NaN'),
         gut: parseFloat($('gut').value || 'NaN'),
         flight_time_s: parseFloat(flightTimeEl.value || 'NaN'),
-        jump_cm: parseFloat(jumpCmEl.value || 'NaN'),
-        toe_off_s: parseFloat(toeOffEl.value || 'NaN'),
-        landing_s: parseFloat(landingEl.value || 'NaN'),
+        jump_cm: parseFloat($('jumpCm').value || 'NaN'),
+        toe_off_s: parseFloat($('toeOff').value || 'NaN'),
+        landing_s: parseFloat($('landing').value || 'NaN'),
         breath_present: !!(breathAudio.src || breathFile.files[0]),
         video_present: !!(videoInput.files[0]),
       };
