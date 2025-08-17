@@ -7,79 +7,69 @@
   <title>TRS Readiness — Felt vs Computed</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <style>
-    :root { --bg:#000; --fg:#fff; --accent:#ff4d00; --muted:#888; --border:#222; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family:-apple-system, system-ui, Arial, sans-serif; background:var(--bg); color:var(--fg); }
-    header.app-header { background:#000; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
-    .header-inner { max-width:760px; margin:0 auto; padding:16px; display:flex; flex-direction:column; align-items:center; gap:12px; }
-    .logo-wrap { width:100%; display:flex; justify-content:center; }
-    .logo-wrap img { max-width:180px; width:50%; height:auto; display:block; }
-    h1 { margin:0; font-size:18px; letter-spacing:0.5px; text-align:center; }
-    .accent { color: var(--accent); }
-    main { padding:16px; display:flex; flex-direction:column; gap:16px; max-width:760px; margin:0 auto; }
-    section { border:1px solid var(--border); border-radius:12px; padding:16px; }
-    section h2 { margin:0 0 10px; font-size:16px; }
-    label { display:block; font-size:14px; margin:8px 0 6px; color:#ddd; }
-    input[type="number"], input[type="text"], input[type="file"] { width:100%; padding:12px; border-radius:10px; border:1px solid var(--border); background:#0c0c0c; color:#fff; }
-    .row { display:flex; gap:10px; }
-    .row > div { flex:1; }
-    button { width:100%; padding:12px; border-radius:10px; border:1px solid var(--border); background:#111; color:#fff; font-weight:600; }
-    button.primary { background: var(--accent); border-color: var(--accent); color:#000; }
-    button.ghost { background:#0c0c0c; }
-    .muted { color: var(--muted); font-size:12px; }
-    video, audio { width:100%; border-radius:10px; margin-top:8px; background:#000; }
-    .kpi { display:flex; gap:10px; flex-wrap:wrap; }
-    .card { flex:1; min-width:140px; padding:12px; border:1px solid var(--border); border-radius:10px; text-align:center; }
-    .small { font-size:12px; color:#bbb; }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    @media (min-width:760px){ .grid { grid-template-columns: repeat(4,1fr);} }
-    .chips { display:flex; gap:10px; }
-    .chip { padding:10px 12px; border-radius:999px; border:1px solid var(--border); background:#111; color:#fff; cursor:pointer; user-select:none; }
-    .chip.active { outline:2px solid var(--accent); }
-    .chip.green { background:#0c220c; border-color:#0a400a; }
-    .chip.yellow { background:#2a2a00; border-color:#555500; }
-    .chip.red { background:#220b0b; border-color:#400a0a; }
-    .pill { display:inline-block; padding:4px 8px; border-radius:999px; font-size:12px; border:1px solid var(--border); }
-    .pill.green { background:#0c220c; border-color:#0a400a; }
-    .pill.yellow { background:#2a2a00; border-color:#555500; }
-    .pill.red { background:#220b0b; border-color:#400a0a; }
-    .footer { padding:16px; text-align:center; color:#888; }
-    a { color: var(--accent); text-decoration: none; }
+    :root{--bg:#000;--fg:#fff;--accent:#ff4d00;--muted:#888;--border:#222}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,system-ui,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+    header.app-header{background:#000;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+    .header-inner{max-width:760px;margin:0 auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .logo-wrap{width:100%;display:flex;justify-content:center}
+    .logo-wrap img{max-width:180px;width:50%;height:auto;display:block}
+    h1{margin:0;font-size:18px;letter-spacing:.5px;text-align:center}
+    .accent{color:var(--accent)}
+    main{padding:16px;display:flex;flex-direction:column;gap:16px;max-width:760px;margin:0 auto}
+    section{border:1px solid var(--border);border-radius:12px;padding:16px}
+    section h2{margin:0 0 10px;font-size:16px}
+    label{display:block;font-size:14px;margin:8px 0 6px;color:#ddd}
+    input[type="number"],input[type="text"],input[type="file"],select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#0c0c0c;color:#fff}
+    .row{display:flex;gap:10px}.row>div{flex:1}
+    button{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#111;color:#fff;font-weight:600;cursor:pointer}
+    button.primary{background:var(--accent);border-color:var(--accent);color:#000}
+    button.ghost{background:#0c0c0c}
+    .muted{color:var(--muted);font-size:12px}
+    video,audio{width:100%;border-radius:10px;margin-top:8px;background:#000}
+    .kpi{display:flex;gap:10px;flex-wrap:wrap}
+    .card{flex:1;min-width:140px;padding:12px;border:1px solid var(--border);border-radius:10px;text-align:center}
+    .small{font-size:12px;color:#bbb}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+    .chips{display:flex;gap:10px}
+    .chip{padding:10px 12px;border-radius:999px;border:1px solid var(--border);background:#111;color:#fff;user-select:none}
+    .chip.active{outline:2px solid var(--accent)}
+    .chip.green{background:#0c220c;border-color:#0a400a}
+    .chip.yellow{background:#2a2a00;border-color:#555500}
+    .chip.red{background:#220b0b;border-color:#400a0a}
+    .pill{display:inline-block;padding:4px 8px;border-radius:999px;font-size:12px;border:1px solid var(--border)}
+    .pill.green{background:#0c220c;border-color:#0a400a}
+    .pill.yellow{background:#2a2a00;border-color:#555500}
+    .pill.red{background:#220b0b;border-color:#400a0a}
+    .footer{padding:16px;text-align:center;color:#888}
+    .inline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .hint{font-size:11px;color:#aaa;margin-top:4px}
+    .selected{outline:2px solid var(--accent)}
   </style>
 </head>
 <body>
   <header class="app-header">
     <div class="header-inner">
-      <div class="logo-wrap">
-        <img src="nlc_logo_optimized.png" alt="NLC Performance logo"/>
-      </div>
+      <div class="logo-wrap"><img src="nlc_logo_optimized.png" alt="NLC Performance logo"/></div>
       <h1><span class="accent">TRS</span> Readiness — Felt vs Computed</h1>
     </div>
   </header>
+
   <main>
+    <!-- 1) Subjectives -->
     <section>
       <h2>1) Subjective Check-in</h2>
       <div class="grid">
-        <div>
-          <label>Energy (0–10)</label>
-          <input type="number" id="energy" min="0" max="10" step="1" placeholder="e.g., 7" />
-        </div>
-        <div>
-          <label>Mood (0–10)</label>
-          <input type="number" id="mood" min="0" max="10" step="1" placeholder="e.g., 7" />
-        </div>
-        <div>
-          <label>Muscle Tone (relaxed 0 → 10 tight)</label>
-          <input type="number" id="tone" min="0" max="10" step="1" placeholder="e.g., 3" />
-        </div>
-        <div>
-          <label>Gut Status (green 0 → 10 red)</label>
-          <input type="number" id="gut" min="0" max="10" step="1" placeholder="e.g., 2" />
-        </div>
+        <div><label>Energy (0–10)</label><input type="number" id="energy" min="0" max="10" step="1" placeholder="e.g., 7" /></div>
+        <div><label>Mood (0–10)</label><input type="number" id="mood" min="0" max="10" step="1" placeholder="e.g., 7" /></div>
+        <div><label>Muscle Tone (relaxed 0 → 10 tight)</label><input type="number" id="tone" min="0" max="10" step="1" placeholder="e.g., 3" /></div>
+        <div><label>Gut Status (green 0 → 10 red)</label><input type="number" id="gut" min="0" max="10" step="1" placeholder="e.g., 2" /></div>
       </div>
       <div class="muted">Answer these before measuring anything to honour feel-first.</div>
     </section>
 
+    <!-- 2) Felt colour -->
     <section>
       <h2>2) Felt Colour (pre-test)</h2>
       <div class="chips">
@@ -90,6 +80,7 @@
       <div class="muted" id="feltStatus">Choose what you feel you are today.</div>
     </section>
 
+    <!-- 3) Breath -->
     <section>
       <h2>3) Breath Sample (60s)</h2>
       <div class="row">
@@ -102,6 +93,7 @@
       <input type="file" id="breathFile" accept="audio/*" />
     </section>
 
+    <!-- 4) Vertical jump -->
     <section>
       <h2>4) Vertical Jump Video</h2>
       <label>Capture/Upload Jump Video</label>
@@ -122,6 +114,7 @@
       <div class="muted">Scrub to exact frames and mark toe-off/landing. Adjust manually if needed.</div>
     </section>
 
+    <!-- 5) Save + KPIs -->
     <section>
       <h2>5) Save Session</h2>
       <div class="row">
@@ -129,83 +122,79 @@
         <button class="ghost" id="exportBtn">Export CSV</button>
       </div>
       <div class="kpi">
-        <div class="card">
-          <div class="small">Entries</div>
-          <div id="count" style="font-size:22px;font-weight:700;">0</div>
-        </div>
-        <div class="card">
-          <div class="small">Avg Jump (cm)</div>
-          <div id="avgJump" style="font-size:22px;font-weight:700;">–</div>
-        </div>
-        <div class="card">
-          <div class="small">Avg Energy</div>
-          <div id="avgEnergy" style="font-size:22px;font-weight:700;">–</div>
-        </div>
-        <div class="card">
-          <div class="small">Avg Mood</div>
-          <div id="avgMood" style="font-size:22px;font-weight:700;">–</div>
-        </div>
+        <div class="card"><div class="small">Entries</div><div id="count" style="font-size:22px;font-weight:700;">0</div></div>
+        <div class="card"><div class="small">Avg Jump (cm)</div><div id="avgJump" style="font-size:22px;font-weight:700;">–</div></div>
+        <div class="card"><div class="small">Avg Energy</div><div id="avgEnergy" style="font-size:22px;font-weight:700;">–</div></div>
+        <div class="card"><div class="small">Avg Mood</div><div id="avgMood" style="font-size:22px;font-weight:700;">–</div></div>
       </div>
     </section>
 
+    <!-- 6) Computed readiness -->
     <section>
       <h2>6) Computed Readiness</h2>
       <div class="kpi">
-        <div class="card">
-          <div class="small">Score (0–1)</div>
-          <div id="readyScore" style="font-size:28px;font-weight:800;">–</div>
-        </div>
-        <div class="card">
-          <div class="small">Computed Colour</div>
-          <div id="compColor" class="pill">—</div>
-        </div>
-        <div class="card">
-          <div class="small">Suggestion</div>
-          <div id="readySug" style="font-size:12px;line-height:1.25;">—</div>
-        </div>
+        <div class="card"><div class="small">Score (0–1)</div><div id="readyScore" style="font-size:28px;font-weight:800;">–</div></div>
+        <div class="card"><div class="small">Computed Colour</div><div id="compColor" class="pill">—</div></div>
+        <div class="card"><div class="small">Suggestion</div><div id="readySug" style="font-size:12px;line-height:1.25;">—</div></div>
       </div>
       <div class="muted">Weighted 60% subjective + 40% jump vs personal baseline (EMA). We confirm your feel; we don't command it.</div>
     </section>
 
+    <!-- 7) Felt vs Computed -->
     <section>
       <h2>7) Felt vs Computed — Decision</h2>
       <div class="kpi">
-        <div class="card">
-          <div class="small">Felt</div>
-          <div id="feltBadge" class="pill">—</div>
-        </div>
-        <div class="card">
-          <div class="small">Computed</div>
-          <div id="compBadge" class="pill">—</div>
-        </div>
-        <div class="card">
-          <div class="small">Guidance</div>
-          <div id="compareGuide" style="font-size:12px;line-height:1.25;">—</div>
-        </div>
+        <div class="card"><div class="small">Felt</div><div id="feltBadge" class="pill">—</div></div>
+        <div class="card"><div class="small">Computed</div><div id="compBadge" class="pill">—</div></div>
+        <div class="card"><div class="small">Guidance</div><div id="compareGuide" style="font-size:12px;line-height:1.25;">—</div></div>
       </div>
-      <div class="row">
+      <div class="inline">
         <button class="ghost" id="truthFelt">Felt is most true</button>
         <button class="ghost" id="truthComp">Computed is most true</button>
+        <span class="muted" id="decisionStatus">No decision logged yet.</span>
       </div>
-      <div class="muted">We log your choice to train interoception over time.</div>
+      <div class="hint">Tip: this just logs who you sided with today — it trains awareness over the month.</div>
     </section>
 
+    <!-- 8) Warm-up Gate (meta signals) -->
+    <section>
+      <h2>8) Warm-up Gate (Meta Signals)</h2>
+      <div class="grid">
+        <div>
+          <label>Bar-speed feel</label>
+          <select id="barSpeed"><option value="">—</option><option>slow</option><option>ok</option><option>snappy</option></select>
+        </div>
+        <div>
+          <label>Grip feel</label>
+          <select id="gripFeel"><option value="">—</option><option>slippy</option><option>ok</option></select>
+        </div>
+        <div>
+          <label>Breath gate OK (nasal only OK?)</label>
+          <select id="breathGate"><option value="">—</option><option>yes</option><option>no</option></select>
+        </div>
+        <div>
+          <label>Flip moment (mm:ss or “none”)</label>
+          <input id="flipMoment" type="text" placeholder="e.g., 07:10 or none">
+        </div>
+      </div>
+      <div class="muted">These four explain most mismatch flips without extra hardware.</div>
+    </section>
+
+    <!-- 9) Formula explainer -->
     <section>
       <h2>How jump height is calculated</h2>
       <div class="muted">Using flight time <code>t</code>, we compute <code>h = g * t^2 / 8</code> with <code>g = 9.81 m/s²</code>. Height is shown in centimeters.</div>
     </section>
 
-    <div class="footer">
-      <div>© TRS Readiness — Felt vs Computed.</div>
-    </div>
+    <div class="footer">© TRS Readiness — Felt vs Computed.</div>
   </main>
 
   <script>
-    const $ = (id) => document.getElementById(id);
-    function clamp01(x){ return Math.max(0, Math.min(1, x)); }
-    function mean(arr){ return arr.length? arr.reduce((a,b)=>a+b,0)/arr.length : NaN; }
+    const $ = (id)=>document.getElementById(id);
+    const clamp01 = x => Math.max(0, Math.min(1, x));
+    const mean = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : NaN;
 
-    // Felt colour
+    // ===== Felt colour =====
     let feltColour = null;
     function setFelt(c){
       feltColour = c;
@@ -216,187 +205,218 @@
       $('feltStatus').textContent = 'Felt: ' + c;
       renderComparison();
     }
-    $('feltGreen').addEventListener('click', ()=>setFelt('Green'));
-    $('feltYellow').addEventListener('click', ()=>setFelt('Yellow'));
-    $('feltRed').addEventListener('click', ()=>setFelt('Red'));
+    $('feltGreen').onclick=()=>setFelt('Green');
+    $('feltYellow').onclick=()=>setFelt('Yellow');
+    $('feltRed').onclick=()=>setFelt('Red');
 
-    // Breath recording
-    const recBtn = $('recBtn'), stopBtn = $('stopBtn');
-    const breathAudio = $('breathAudio'), breathFile = $('breathFile');
-    let mediaRecorder, audioChunks = [], audioBlobUrl = null;
-    async function startRecording() {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // ===== Breath recording =====
+    const recBtn=$('recBtn'), stopBtn=$('stopBtn');
+    const breathAudio=$('breathAudio'), breathFile=$('breathFile');
+    let mediaRecorder, audioChunks=[], audioBlobUrl=null;
+    async function startRecording(){
+      try{
+        const stream = await navigator.mediaDevices.getUserMedia({audio:true});
         mediaRecorder = new MediaRecorder(stream);
-        audioChunks = [];
+        audioChunks=[];
         mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
         mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          const blob = new Blob(audioChunks,{type:'audio/webm'});
           if (audioBlobUrl) URL.revokeObjectURL(audioBlobUrl);
           audioBlobUrl = URL.createObjectURL(blob);
           breathAudio.src = audioBlobUrl;
         };
         mediaRecorder.start();
-        recBtn.disabled = true; stopBtn.disabled = false;
-        setTimeout(() => { if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop(); }, 60000);
-      } catch (e) { alert('Recording not supported. Use the file upload instead.'); }
+        recBtn.disabled=true; stopBtn.disabled=false;
+        setTimeout(()=>{ if(mediaRecorder && mediaRecorder.state==='recording') mediaRecorder.stop(); }, 60000);
+      } catch(e){ alert('Recording not supported. Use the file upload instead.'); }
     }
-    function stopRecording() {
-      if (mediaRecorder && mediaRecorder.state === 'recording') {
-        mediaRecorder.stop(); recBtn.disabled = false; stopBtn.disabled = true;
-      }
-    }
-    recBtn.addEventListener('click', startRecording);
-    stopBtn.addEventListener('click', stopRecording);
+    function stopRecording(){ if(mediaRecorder && mediaRecorder.state==='recording'){ mediaRecorder.stop(); recBtn.disabled=false; stopBtn.disabled=true; } }
+    recBtn.onclick=startRecording; stopBtn.onclick=stopRecording;
 
-    // Video & markers
-    const videoInput = $('jumpVideo'), video = $('video');
-    const markToeOffBtn = $('markToeOff'), markLandingBtn = $('markLanding');
-    const toeOffEl = $('toeOff'), landingEl = $('landing');
-    const flightTimeEl = $('flightTime'), jumpCmEl = $('jumpCm');
+    // ===== Video & markers =====
+    const videoInput=$('jumpVideo'), video=$('video');
+    const markToeOffBtn=$('markToeOff'), markLandingBtn=$('markLanding');
+    const toeOffEl=$('toeOff'), landingEl=$('landing'), flightTimeEl=$('flightTime'), jumpCmEl=$('jumpCm');
 
-    videoInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        const url = URL.createObjectURL(file);
-        video.src = url; video.play().then(()=>video.pause()).catch(()=>{});
-        markToeOffBtn.disabled = false; markLandingBtn.disabled = false;
+    videoInput.addEventListener('change',(e)=>{
+      const file=e.target.files[0];
+      if(file){
+        const url=URL.createObjectURL(file);
+        video.src=url; video.play().then(()=>video.pause()).catch(()=>{});
+        markToeOffBtn.disabled=false; markLandingBtn.disabled=false;
       }
     });
-    function updateComputed() {
-      const toe = parseFloat(toeOffEl.value || '0');
-      const land = parseFloat(landingEl.value || '0');
-      const t = Math.max(0, land - toe);
-      flightTimeEl.value = t.toFixed(3);
-      const h = 9.81 * t * t / 8; const cm = h * 100;
+    function updateComputed(){
+      const toe=parseFloat(toeOffEl.value||'0');
+      const land=parseFloat(landingEl.value||'0');
+      const t=Math.max(0, land - toe);
+      flightTimeEl.value=t.toFixed(3);
+      const h=9.81*t*t/8; const cm=h*100;
       jumpCmEl.value = isFinite(cm) ? cm.toFixed(1) : '';
       refreshKPIs(); renderReadiness();
     }
-    markToeOffBtn.addEventListener('click', () => { toeOffEl.value = (video.currentTime || 0).toFixed(3); updateComputed(); });
-    markLandingBtn.addEventListener('click', () => { landingEl.value = (video.currentTime || 0).toFixed(3); updateComputed(); });
-    toeOffEl.addEventListener('input', updateComputed);
-    landingEl.addEventListener('input', updateComputed);
+    markToeOffBtn.onclick=()=>{ toeOffEl.value=(video.currentTime||0).toFixed(3); updateComputed(); };
+    markLandingBtn.onclick=()=>{ landingEl.value=(video.currentTime||0).toFixed(3); updateComputed(); };
+    toeOffEl.oninput=updateComputed; landingEl.oninput=updateComputed;
 
-    // Save & Export
-    const saveBtn = $('saveBtn'), exportBtn = $('exportBtn');
-    function getEntries(){ try { return JSON.parse(localStorage.getItem('trs_readiness_entries') || '[]'); } catch { return []; } }
+    // ===== Storage helpers =====
+    function getEntries(){ try{ return JSON.parse(localStorage.getItem('trs_readiness_entries')||'[]'); } catch{ return []; } }
     function setEntries(arr){ localStorage.setItem('trs_readiness_entries', JSON.stringify(arr)); }
-    function refreshKPIs() {
-      const entries = getEntries();
+
+    // ===== KPIs =====
+    function refreshKPIs(){
+      const entries=getEntries();
       $('count').textContent = entries.length;
-      if (entries.length) {
-        const avgJump = entries.map(e=>e.jump_cm).filter(x=>typeof x==='number' && !isNaN(x));
-        const avgEnergy = entries.map(e=>e.energy).filter(x=>typeof x==='number' && !isNaN(x));
-        const avgMood = entries.map(e=>e.mood).filter(x=>typeof x==='number' && !isNaN(x));
+      if(entries.length){
+        const avgJump = entries.map(e=>e.jump_cm).filter(x=>typeof x==='number'&&!isNaN(x));
+        const avgEnergy = entries.map(e=>e.energy).filter(x=>typeof x==='number'&&!isNaN(x));
+        const avgMood = entries.map(e=>e.mood).filter(x=>typeof x==='number'&&!isNaN(x));
         $('avgJump').textContent = isNaN(mean(avgJump)) ? '–' : mean(avgJump).toFixed(1);
         $('avgEnergy').textContent = isNaN(mean(avgEnergy)) ? '–' : mean(avgEnergy).toFixed(1);
         $('avgMood').textContent = isNaN(mean(avgMood)) ? '–' : mean(avgMood).toFixed(1);
-      } else { $('avgJump').textContent = '–'; $('avgEnergy').textContent = '–'; $('avgMood').textContent = '–'; }
+      } else { $('avgJump').textContent='–'; $('avgEnergy').textContent='–'; $('avgMood').textContent='–'; }
     }
-    saveBtn.addEventListener('click', () => {
-      const now = new Date();
-      const entry = {
-        timestamp: now.toISOString(),
-        felt_colour: feltColour,
-        energy: parseFloat($('energy').value || 'NaN'),
-        mood: parseFloat($('mood').value || 'NaN'),
-        tone: parseFloat($('tone').value || 'NaN'),
-        gut: parseFloat($('gut').value || 'NaN'),
-        flight_time_s: parseFloat(flightTimeEl.value || 'NaN'),
-        jump_cm: parseFloat($('jumpCm').value || 'NaN'),
-        toe_off_s: parseFloat($('toeOff').value || 'NaN'),
-        landing_s: parseFloat($('landing').value || 'NaN'),
-        breath_present: !!(breathAudio.src || breathFile.files[0]),
-        video_present: !!(videoInput.files[0]),
-      };
-      const entries = getEntries(); entries.push(entry); setEntries(entries);
-      updateEMA(entry.jump_cm);
-      refreshKPIs(); renderReadiness(); renderComparison();
-      alert('Saved! Entry added locally.');
-    });
-    exportBtn.addEventListener('click', () => {
-      const entries = getEntries();
-      const header = ['timestamp','felt_colour','energy','mood','tone','gut','flight_time_s','jump_cm','toe_off_s','landing_s','breath_present','video_present'];
-      const rows = [header.join(',')];
-      for (const e of entries) {
-        rows.push([e.timestamp, e.felt_colour || '', e.energy, e.mood, e.tone, e.gut, e.flight_time_s, e.jump_cm, e.toe_off_s, e.landing_s, e.breath_present, e.video_present].join(','));
-      }
-      const blob = new Blob([rows.join('\n')], { type: 'text/csv' });
-      const url = URL.createObjectURL(blob); const a = document.createElement('a');
-      a.href = url; a.download = 'trs_readiness_log.csv'; document.body.appendChild(a); a.click(); URL.revokeObjectURL(url); a.remove();
-    });
 
-    // Readiness calc (60/40 with EMA)
-    function getEMA(){ try { return JSON.parse(localStorage.getItem('trs_jump_ema') || '{"mean":null,"sd":null}'); } catch { return {"mean":null,"sd":null}; } }
+    // ===== EMA & readiness =====
+    function getEMA(){ try{ return JSON.parse(localStorage.getItem('trs_jump_ema')||'{"mean":null,"sd":null}'); } catch{ return {"mean":null,"sd":null}; } }
     function setEMA(obj){ localStorage.setItem('trs_jump_ema', JSON.stringify(obj)); }
     function updateEMA(jumpCm){
-      if (!isFinite(jumpCm)) return;
-      const alpha = 0.2; const ema = getEMA();
-      if (ema.mean===null || ema.sd===null){ ema.mean = jumpCm; ema.sd = 5.0; }
-      else {
-        const prevMean = ema.mean, prevSd = ema.sd;
-        const newMean = alpha*jumpCm + (1-alpha)*prevMean;
-        const diff = jumpCm - prevMean;
-        const newVar = Math.max(1.0, ((prevSd**2)*(1-alpha) + alpha*(diff**2)));
-        ema.mean = newMean; ema.sd = Math.sqrt(newVar);
+      if(!isFinite(jumpCm)) return;
+      const alpha=0.2, ema=getEMA();
+      if(ema.mean===null||ema.sd===null){ ema.mean=jumpCm; ema.sd=5.0; }
+      else{
+        const prevMean=ema.mean, prevSd=ema.sd;
+        const newMean=alpha*jumpCm+(1-alpha)*prevMean;
+        const diff=jumpCm-prevMean;
+        const newVar=Math.max(1.0, ((prevSd**2)*(1-alpha) + alpha*(diff**2)));
+        ema.mean=newMean; ema.sd=Math.sqrt(newVar);
       }
       setEMA(ema);
     }
-    function computeReadiness(energy, mood, tone, gut, jumpCm){
-      const S = ((energy||0) + (mood||0) + (10-(tone||0)) + (10-(gut||0))) / 40;
-      const ema = getEMA(); let O = 0.5;
-      if (isFinite(jumpCm) && ema.mean!==null && ema.sd!==null){
-        const sd = Math.max(3.0, ema.sd);
-        const z = (jumpCm - ema.mean) / sd;
-        O = clamp01(0.5 + 0.2*z);
+    function computeReadiness(energy,mood,tone,gut,jumpCm){
+      const S=((energy||0)+(mood||0)+(10-(tone||0))+(10-(gut||0)))/40;
+      const ema=getEMA(); let O=0.5;
+      if(isFinite(jumpCm)&&ema.mean!==null&&ema.sd!==null){
+        const sd=Math.max(3.0, ema.sd);
+        const z=(jumpCm-ema.mean)/sd;
+        O=clamp01(0.5 + 0.2*z);
       }
-      const R = clamp01(0.6*S + 0.4*O);
+      const R=clamp01(0.6*S + 0.4*O);
       let state='Yellow', sug='Skill/technique focus; trim volume 15–25% and keep nasal breathing.';
-      if (R>=0.67){ state='Green'; sug='Run the plan. Optional density bump if movement feels snappy.'; }
-      else if (R<0.40){ state='Red'; sug='Recovery bias: easy aerobic 20–30 min + mobility/breathwork; keep strength to greasing patterns only.'; }
-      return {R, state, sug};
+      if(R>=0.67){ state='Green'; sug='Run the plan. Optional density bump if movement feels snappy.'; }
+      else if(R<0.40){ state='Red'; sug='Recovery bias: easy aerobic 20–30 min + mobility/breathwork; keep strength to greasing patterns only.'; }
+      return {R,state,sug};
     }
-    function pillClass(c){ if(c==='Green') return 'pill green'; if(c==='Yellow') return 'pill yellow'; if(c==='Red') return 'pill red'; return 'pill'; }
+    function pillClass(c){ if(c==='Green')return'pill green'; if(c==='Yellow')return'pill yellow'; if(c==='Red')return'pill red'; return 'pill'; }
+
     function renderReadiness(){
-      const energy = parseFloat($('energy').value || 'NaN');
-      const mood = parseFloat($('mood').value || 'NaN');
-      const tone = parseFloat($('tone').value || 'NaN');
-      const gut = parseFloat($('gut').value || 'NaN');
-      const jumpCm = parseFloat($('jumpCm').value || 'NaN');
-      const out = computeReadiness(energy, mood, tone, gut, jumpCm);
-      $('readyScore').textContent = isFinite(out.R)? out.R.toFixed(2) : '–';
+      const energy=parseFloat($('energy').value||'NaN');
+      const mood=parseFloat($('mood').value||'NaN');
+      const tone=parseFloat($('tone').value||'NaN');
+      const gut=parseFloat($('gut').value||'NaN');
+      const jumpCm=parseFloat($('jumpCm').value||'NaN');
+      const out=computeReadiness(energy,mood,tone,gut,jumpCm);
+      $('readyScore').textContent = isFinite(out.R) ? out.R.toFixed(2) : '–';
       $('compColor').textContent = out.state; $('compColor').className = pillClass(out.state);
       $('readySug').textContent = out.sug;
       renderComparison();
     }
 
-    // Comparison
-    function comparisonGuidance(felt, comp){
-      if (!felt || !comp || felt==='—' || comp==='—') return '—';
-      const map = {
-        'Green|Green': 'Likely GREEN — run the plan; optional density bump if movement stays snappy.',
-        'Green|Yellow': 'Treat as YELLOW — start conservative, monitor early stop signs (bar speed, grip, breath).',
-        'Green|Red': 'Likely YELLOW — extend warm-up; if any stop sign appears early, shift to RED recovery.',
-        'Yellow|Green': 'Possibly underrating yourself — begin as YELLOW, escalate only if crisp after warm-up.',
-        'Yellow|Yellow': 'Solid YELLOW — trim volume 15–25%, emphasise technique/skill.',
-        'Yellow|Red': 'Drifting RED — recovery-biased session; aerobic + mobility; grease the groove only.',
-        'Red|Green': 'Possible mental drag — 8–10 min warm-up gate; if it flips GREEN, progress; else keep RED plan.',
-        'Red|Yellow': 'Trending up — keep it easy, reassess mid-session; consider technique-only today.',
-        'Red|Red': 'Definitely RED — full recovery focus.'
+    // ===== Comparison & guidance =====
+    function comparisonGuidance(felt,comp){
+      if(!felt||!comp||felt==='—'||comp==='—') return '—';
+      const map={
+        'Green|Green':'Likely GREEN — run the plan; optional density bump if movement stays snappy.',
+        'Green|Yellow':'Treat as YELLOW — start conservative, monitor early stop signs (bar speed, grip, breath).',
+        'Green|Red':'Likely YELLOW — extend warm-up; if any stop sign appears early, shift to RED recovery.',
+        'Yellow|Green':'Possibly underrating yourself — begin as YELLOW, escalate only if crisp after warm-up.',
+        'Yellow|Yellow':'Solid YELLOW — trim 15–25%, emphasise technique/skill.',
+        'Yellow|Red':'Drifting RED — recovery-biased session; aerobic + mobility; grease the groove only.',
+        'Red|Green':'Possible mental drag — 8–10 min warm-up gate; if it flips GREEN, progress; else keep RED plan.',
+        'Red|Yellow':'Trending up — keep it easy, reassess mid-session; consider technique-only today.',
+        'Red|Red':'Definitely RED — full recovery focus.'
       };
-      return map[`${felt}|${comp}`] || '—';
+      return map[`${felt}|${comp}`]||'—';
     }
     function renderComparison(){
-      const felt = feltColour || '—'; $('feltBadge').textContent = felt; $('feltBadge').className = pillClass(felt);
-      const comp = $('compColor').textContent || '—'; $('compBadge').textContent = comp; $('compBadge').className = pillClass(comp);
-      $('compareGuide').textContent = comparisonGuidance(felt, comp);
+      const felt=feltColour||'—';
+      $('feltBadge').textContent=felt; $('feltBadge').className=pillClass(felt);
+      const comp=$('compColor').textContent||'—';
+      $('compBadge').textContent=comp; $('compBadge').className=pillClass(comp);
+      $('compareGuide').textContent = comparisonGuidance(felt,comp);
     }
-    function getTruthStats(){ try{ return JSON.parse(localStorage.getItem('trs_truth_stats')||'{"felt":0,"computed":0}'); }catch{ return {"felt":0,"computed":0}; } }
-    function setTruthStats(o){ localStorage.setItem('trs_truth_stats', JSON.stringify(o)); }
-    $('truthFelt').addEventListener('click', ()=>{ const s=getTruthStats(); s.felt++; setTruthStats(s); alert('Logged: Felt'); });
-    $('truthComp').addEventListener('click', ()=>{ const s=getTruthStats(); s.computed++; setTruthStats(s); alert('Logged: Computed'); });
 
-    // Init
+    // ===== Decision owner (felt vs computed) =====
+    let decisionOwner = ""; // 'felt' | 'computed'
+    $('truthFelt').onclick=()=>{ decisionOwner='felt'; $('decisionStatus').textContent='Logged: Felt is most true.'; $('truthFelt').classList.add('selected'); $('truthComp').classList.remove('selected'); };
+    $('truthComp').onclick=()=>{ decisionOwner='computed'; $('decisionStatus').textContent='Logged: Computed is most true.'; $('truthComp').classList.add('selected'); $('truthFelt').classList.remove('selected'); };
+
+    // ===== Save entry =====
+    $('saveBtn').onclick=()=>{
+      const now=new Date();
+      // recompute readiness to capture score/state at save
+      const energy=parseFloat($('energy').value||'NaN');
+      const mood=parseFloat($('mood').value||'NaN');
+      const tone=parseFloat($('tone').value||'NaN');
+      const gut=parseFloat($('gut').value||'NaN');
+      const jumpCm=parseFloat($('jumpCm').value||'NaN');
+      const out=computeReadiness(energy,mood,tone,gut,jumpCm);
+
+      const entry={
+        timestamp: now.toISOString(),
+        felt_colour: feltColour,
+        energy, mood, tone, gut,
+        flight_time_s: parseFloat($('flightTime').value||'NaN'),
+        jump_cm: jumpCm,
+        toe_off_s: parseFloat($('toeOff').value||'NaN'),
+        landing_s: parseFloat($('landing').value||'NaN'),
+        ready_score: isFinite(out.R)? Number(out.R.toFixed(3)) : null,
+        computed_colour: out.state,
+        suggestion: out.sug,
+        decision_owner: decisionOwner || "",
+        // meta signals
+        bar_speed_feel: $('barSpeed').value || "",
+        grip_feel: $('gripFeel').value || "",
+        breath_gate_ok: $('breathGate').value || "",
+        flip_moment_mmss: ($('flipMoment').value||"").trim(),
+        // presence
+        breath_present: !!(breathAudio.src || breathFile.files[0]),
+        video_present: !!($('jumpVideo').files[0]),
+      };
+
+      const entries=getEntries(); entries.push(entry); setEntries(entries);
+      updateEMA(entry.jump_cm);
+      refreshKPIs(); renderReadiness(); renderComparison();
+      alert('Saved! Entry added locally.');
+    };
+
+    // ===== Export CSV =====
+    $('exportBtn').onclick=()=>{
+      const entries=getEntries();
+      const header=[
+        'timestamp','felt_colour','energy','mood','tone','gut',
+        'flight_time_s','jump_cm','toe_off_s','landing_s',
+        'ready_score','computed_colour','suggestion','decision_owner',
+        'bar_speed_feel','grip_feel','breath_gate_ok','flip_moment_mmss',
+        'breath_present','video_present'
+      ];
+      const rows=[header.join(',')];
+      for(const e of entries){
+        rows.push([
+          e.timestamp, e.felt_colour||'', e.energy, e.mood, e.tone, e.gut,
+          e.flight_time_s, e.jump_cm, e.toe_off_s, e.landing_s,
+          (e.ready_score??''), e.computed_colour||'', `"${(e.suggestion||'').replaceAll('"','""')}"`, e.decision_owner||'',
+          e.bar_speed_feel||'', e.grip_feel||'', e.breath_gate_ok||'', e.flip_moment_mmss||'',
+          e.breath_present, e.video_present
+        ].join(','));
+      }
+      const blob=new Blob([rows.join('\n')],{type:'text/csv'});
+      const url=URL.createObjectURL(blob); const a=document.createElement('a');
+      a.href=url; a.download='trs_readiness_log.csv';
+      document.body.appendChild(a); a.click(); URL.revokeObjectURL(url); a.remove();
+    };
+
+    // ===== Init =====
     refreshKPIs(); renderReadiness();
   </script>
 </body>
